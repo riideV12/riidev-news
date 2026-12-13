@@ -6,6 +6,8 @@
   var CACHE_KEY = "rw_articles";
   var SESSION_MS = 12 * 60 * 60 * 1000;
   var CACHE_MS = 4 * 60 * 1000;
+  var MAX_ITEMS = 24;
+  var THEME_KEY = "rw_theme";
 
   var FEEDS = [
     { cat: "crypto", source: "CoinDesk", url: "https://www.coindesk.com/arc/outboundfeeds/rss/" },
@@ -14,10 +16,15 @@
     { cat: "saham", source: "Investing.com", url: "https://www.investing.com/rss/news_25.rss" },
     { cat: "trading", source: "MarketWatch", url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
     { cat: "trading", source: "CNBC", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
-    { cat: "forex", source: "FXStreet", url: "https://www.fxstreet.com/rss/news" }
+    { cat: "forex", source: "FXStreet", url: "https://www.fxstreet.com/rss/news" },
+    { cat: "indonesia", source: "CNBC Indonesia", url: "https://www.cnbcindonesia.com/rss" },
+    { cat: "indonesia", source: "CNBC Indonesia Market", url: "https://www.cnbcindonesia.com/market/rss" },
+    { cat: "indonesia", source: "ANTARA", url: "https://www.antaranews.com/rss/ekonomi" },
+    { cat: "indonesia", source: "Katadata", url: "https://katadata.co.id/rss" },
+    { cat: "indonesia", source: "Tempo Bisnis", url: "https://rss.tempo.co/bisnis" }
   ];
 
-  var RSS = "https://api.rss2json.com/v1/api.json?count=10&rss_url=";
+  var RSS = "https://api.rss2json.com/v1/api.json?count=6&rss_url=";
   var cryptoIds = ["bitcoin", "ethereum", "solana", "binancecoin", "ripple"];
   var cryptoSym = { bitcoin: "BTC", ethereum: "ETH", solana: "SOL", binancecoin: "BNB", ripple: "XRP" };
 
@@ -187,7 +194,7 @@
       return {
         title: stripHtml(it.title || ""),
         link: it.link || "",
-        desc: stripHtml(desc).slice(0, 220),
+        desc: stripHtml(desc).slice(0, 140),
         thumb: thumb,
         date: parseDate(it.pubDate),
         source: feed.source,
@@ -224,6 +231,7 @@
 
     all = dedupe(all).filter(function (a) { return a.title && a.link; });
     all.sort(function (a, b) { return (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0); });
+    all = all.slice(0, MAX_ITEMS);
 
     if (all.length) {
       state.articles = all;
@@ -241,8 +249,16 @@
   }
 
   function catLabel(c) {
-    return { crypto: "Crypto", saham: "Saham", trading: "Trading", forex: "Forex" }[c] || c;
+    return { crypto: "Crypto", saham: "Saham", trading: "Trading", forex: "Forex", indonesia: "Indonesia" }[c] || c;
   }
+
+  function hashId(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
+  }
+
+  function detailUrl(a) { return "detail.html?id=" + hashId(a.link); }
 
   function thumbHTML(a) {
     if (a.thumb) {
@@ -257,8 +273,8 @@
     main.innerHTML =
       '<div class="media">' + (a.thumb ? '<img src="' + esc(a.thumb) + '" alt="" referrerpolicy="no-referrer">' : "") + "</div>" +
       '<div class="hero-body">' +
-        '<span class="cat ' + esc(a.cat) + '">' + esc(catLabel(a.cat)) + "</span>" +
-        "<h2><a href=\"" + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a></h2>" +
+        '<div class="hero-tags"><span class="cat ' + esc(a.cat) + '">' + esc(catLabel(a.cat)) + '</span><span class="trend-tag">Tren 2026</span></div>' +
+        "<h2><a href=\"" + esc(detailUrl(a)) + '">' + esc(a.title) + "</a></h2>" +
         (a.desc ? "<p>" + esc(a.desc) + "</p>" : "") +
         '<div class="meta"><span>' + esc(a.source) + "</span><span>&bull;</span><span>" + esc(timeAgo(a.date)) + "</span></div>" +
       "</div>";
@@ -268,7 +284,7 @@
     var ol = $("trending");
     if (!list.length) { ol.innerHTML = '<li>Belum ada berita.</li>'; return; }
     ol.innerHTML = list.map(function (a) {
-      return "<li><a href=\"" + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) +
+      return "<li><a href=\"" + esc(detailUrl(a)) + '">' + esc(a.title) +
         '<span class="src">' + esc(a.source) + " &bull; " + esc(catLabel(a.cat)) + "</span></a></li>";
     }).join("");
   }
@@ -294,7 +310,7 @@
         '<div class="body">' +
           '<div class="top"><span class="cat ' + esc(a.cat) + '">' + esc(catLabel(a.cat)) + "</span>" +
             '<span class="src">' + esc(a.source) + "</span></div>" +
-          "<h3><a href=\"" + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a></h3>" +
+          "<h3><a href=\"" + esc(detailUrl(a)) + '">' + esc(a.title) + "</a></h3>" +
           (a.desc ? "<p>" + esc(a.desc) + "</p>" : "") +
           '<span class="time">' + esc(timeAgo(a.date)) + "</span>" +
         "</div></article>";
@@ -344,6 +360,25 @@
     setStatus(n + " berita ditampilkan" + (state.cat !== "all" ? " • " + catLabel(state.cat) : "") + (state.query ? ' • "' + state.query + '"' : ""));
   }
 
+  /* ---------- Theme ---------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    applyTheme(saved || "dark");
+    var btn = $("theme");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      var next = cur === "light" ? "dark" : "light";
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    });
+  }
+
   /* ---------- Boot ---------- */
   function start() {
     startClock();
@@ -355,6 +390,7 @@
 
   function init() {
     $("year").textContent = new Date().getFullYear();
+    initTheme();
     initLock();
   }
 

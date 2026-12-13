@@ -275,3 +275,79 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Category: Indonesia ---------- */
+.cat.indonesia { color: #ff7a7a; background: rgba(255, 122, 122, .12); }
+
+/* ---------- Theme toggle ---------- */
+.theme {
+  width: 38px; height: 38px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  border-radius: 10px; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.theme:hover { border-color: var(--accent); color: var(--accent); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .ic-sun { display: block; }
+.theme .ic-moon { display: none; }
+html[data-theme="light"] .theme .ic-sun { display: none; }
+html[data-theme="light"] .theme .ic-moon { display: block; }
+
+/* ---------- Ticker & hero always dark for contrast ---------- */
+.ticker { background: #0c131a; color: #eef4f8; }
+.ticker-item .sym { color: #9db0c0; }
+.hero-main { background: linear-gradient(160deg, #16202a, #0b0f14); }
+.hero-body h2, .hero-body h2 a { color: #ffffff; }
+.hero-body p { color: #c3d0da; }
+.hero-body .meta { color: #c3d0da; }
+.hero-tags { display: flex; gap: 8px; align-items: center; align-self: flex-start; flex-wrap: wrap; }
+.trend-tag {
+  display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: #ffb84d; background: rgba(255, 184, 77, .14); border: 1px solid rgba(255, 184, 77, .35);
+}
+
+/* ---------- Light theme ---------- */
+html[data-theme="light"] {
+  --bg: #f3f7fa;
+  --bg-2: #eaf1f6;
+  --surface: #ffffff;
+  --surface-2: #eef4f8;
+  --line: #d7e2ea;
+  --text: #0e1b26;
+  --muted: #56697a;
+  --accent: #0e9f6e;
+  --accent-2: #0a7fc0;
+  --danger: #d93b4c;
+  --accent-dark: #d8f6ea;
+  --shadow: 0 18px 45px -24px rgba(13, 27, 38, .28);
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(15, 159, 110, .10), transparent 70%),
+    radial-gradient(700px 500px at 0% 0%, rgba(10, 127, 192, .08), transparent 70%),
+    var(--bg);
+}
+html[data-theme="light"] .topbar { background: rgba(243, 247, 250, .9); }
+html[data-theme="light"] .lock-card { background: rgba(255, 255, 255, .92); }
+html[data-theme="light"] .tabs button.active { color: #ffffff; }
+
+/* ---------- Detail page ---------- */
+.article { width: min(100% - 32px, 780px); margin: 0 auto; padding: 34px 0 20px; }
+.article .back { display: inline-block; color: var(--muted); font-size: .88rem; font-weight: 700; margin-bottom: 18px; }
+.article .back:hover { color: var(--accent); }
+.article .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.article h1 { margin: 14px 0 12px; font-size: clamp(1.55rem, 4.4vw, 2.35rem); line-height: 1.22; letter-spacing: -.01em; }
+.article-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .88rem; }
+.article-hero { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); margin: 22px 0; background: var(--surface-2); }
+.article-lead { font-size: 1.1rem; color: var(--muted); line-height: 1.7; }
+.article-note { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: .86rem; }
+.article-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  font-weight: 700; border: 1px solid var(--accent); text-decoration: none; transition: opacity .15s, transform .12s;
+}
+.btn.primary { background: var(--accent); color: #04120c; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { opacity: .88; transform: translateY(-1px); }
+.detail-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 40px; color: var(--muted); text-align: center; font-size: .82rem; }
