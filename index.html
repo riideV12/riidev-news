@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RiideV Wire — portal berita pasar global: crypto, saham, trading, dan forex. Diterbitkan oleh riideV.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' text-anchor='middle' fill='%232ee59d'%3ER%3C/text%3E%3C/svg%3E">
+<title>RiideV Wire — Berita Pasar Global</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="lock" class="lock">
+  <div class="lock-bg"></div>
+  <div class="lock-card">
+    <div class="lock-logo">R</div>
+    <h1>RiideV <span>Wire</span></h1>
+    <p class="lock-sub">Portal berita pasar global<br>Crypto &bull; Saham &bull; Trading &bull; Forex</p>
+    <form id="lock-form" autocomplete="off">
+      <label for="key" class="sr-only">Kunci akses</label>
+      <input id="key" type="password" placeholder="Masukkan kunci akses" autocomplete="current-password" required>
+      <button type="submit">Buka Portal</button>
+    </form>
+    <p id="lock-error" class="lock-error" role="alert"></p>
+    <p class="lock-foot">Akses terbatas &bull; diterbitkan oleh <strong>riideV</strong></p>
+  </div>
+</div>
+
+<div id="site" class="site" hidden>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="RiideV Wire">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">RiideV <b>Wire</b><small>Berita Pasar Global</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="live"><span class="pulse"></span> LIVE</div>
+        <time id="clock" class="clock">--:--:--</time>
+        <button id="refresh" class="refresh" title="Muat ulang berita">Muat ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Harga pasar">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item">Memuat harga pasar…</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" id="hero">
+      <div class="hero-main" id="hero-main">
+        <div class="skeleton sk-hero"></div>
+      </div>
+      <aside class="hero-side">
+        <h2 class="side-title">Trending</h2>
+        <ol class="trending" id="trending">
+          <li class="skeleton sk-line"></li>
+          <li class="skeleton sk-line"></li>
+          <li class="skeleton sk-line"></li>
+        </ol>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="active" data-cat="all">Semua</button>
+        <button data-cat="crypto">Crypto</button>
+        <button data-cat="saham">Saham</button>
+        <button data-cat="trading">Trading</button>
+        <button data-cat="forex">Forex</button>
+      </div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Cari berita…" aria-label="Cari berita">
+      </div>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p id="status" class="status"></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brand">RiideV <b>Wire</b></div>
+      <p>Portal berita pasar global — crypto, saham, trading, dan forex.</p>
+      <p class="footer-meta">Diterbitkan oleh <strong>riideV</strong> &bull; &copy; <span id="year"></span> &bull; Sumber berita: CoinDesk, Cointelegraph, Yahoo Finance, Investing.com, MarketWatch, CNBC, FXStreet.</p>
+    </div>
+  </footer>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
