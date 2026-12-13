@@ -58,6 +58,14 @@
     return date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
   }
 
+  function parseDate(s) {
+    if (!s) return null;
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return d;
+    d = new Date(String(s).replace(" ", "T"));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
   function fmtMoney(v, digits) {
     if (v == null || isNaN(v)) return "—";
     return Number(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -181,7 +189,7 @@
         link: it.link || "",
         desc: stripHtml(desc).slice(0, 220),
         thumb: thumb,
-        date: it.pubDate ? new Date(it.pubDate.replace(" ", "T")) : null,
+        date: parseDate(it.pubDate),
         source: feed.source,
         cat: feed.cat
       };

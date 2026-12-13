@@ -2,7 +2,7 @@
 
 Portal berita pasar global: **Crypto, Saham, Trading, Forex**. Diterbitkan oleh **riideV**.
 
-- Live: (Vercel) <https://riidev-wire.vercel.app>
+- Live (Vercel): <https://riidev-news.vercel.app>
 - Mirror GitHub Pages: <https://riidev12.github.io/riidev-news/>
 
 ## Fitur
